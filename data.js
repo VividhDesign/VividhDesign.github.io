@@ -1,6 +1,6 @@
 // Everything the site lists. To add a project, add a row: name, kinds, one line, tags, links.
 /** Your Buy Me a Coffee address. While it is empty the site says “coming soon”. */
-export const COFFEE = '';
+export const COFFEE = 'https://buymeacoffee.com/vividhdesign';
 const GH = 'https://github.com/VividhDesign/';
 export const KINDS = { all: 'All', ml: 'AI and ML', sys: 'Systems', web: 'Web apps', india: 'For India', lab: 'Experiments' };
 export const PROJECTS = [
