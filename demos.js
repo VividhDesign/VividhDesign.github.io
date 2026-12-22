@@ -1,7 +1,7 @@
 import { SIFT, EVID, SAMPLES } from './data.js';
+import { esc } from './rows.js';
 import { analyze, segments } from './engine/analyze.js';
 export const $ = (s, el = document) => el.querySelector(s);
-export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const num = (n) => n.toLocaleString('en-IN');
 

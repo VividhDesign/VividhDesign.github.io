@@ -1,4 +1,4 @@
-// Everything the site lists. To add a project, add a row: name, kinds, one line, tags, links.
+// Everything the site lists. To add a project, add a row: name, kinds, one line, tags, links. Then run `node prerender.mjs`.
 /** Your Buy Me a Coffee address. While it is empty the site says “coming soon”. */
 export const COFFEE = 'https://buymeacoffee.com/vividhdesign';
 const GH = 'https://github.com/VividhDesign/';

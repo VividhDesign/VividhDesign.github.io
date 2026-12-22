@@ -1,7 +1,8 @@
 import { PROJECTS, KINDS, PRS, SKILLS, COFFEE } from './data.js';
+import { esc, project, pull, skill } from './rows.js';
 import { startCloud } from './cloud.js';
 import * as D from './demos.js';
-const { $, esc } = D, root = document.documentElement;
+const { $ } = D, root = document.documentElement;
 const safely = (name, f) => { try { return f(); } catch (e) { console.error(name, e); } }; // one broken demo must not take the page down
 
 /* colours */
@@ -20,16 +21,17 @@ function pick(id, focus) {
   if (!ready[id]) { ready[id] = true; safely(id, START[id]); }
 }
 tabs.forEach((t, i) => { t.onclick = () => pick(t.id.slice(2)); t.onkeydown = (e) => { const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (j !== undefined) { e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length].id.slice(2), true); } }; });
-pick('strata');
 const tryIt = (id) => { pick(id); $('#projects').scrollIntoView(); };
+const fromLink = () => { const id = location.hash.slice(1), ok = Object.hasOwn(START, id); if (ok) tryIt(id); return ok; }; // vividhdesign.github.io/#strata opens that demo
+if (!fromLink()) pick('strata');
+addEventListener('hashchange', fromLink);
 
 /* all projects */
 let kind = 'all';
-const links = (l) => Object.entries(l).map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
 const words = (p) => [p.n, p.d, p.t, ...p.k.map((k) => KINDS[k])].join(' ').toLowerCase();
 function list() {
   const q = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean), hit = PROJECTS.filter((p) => (kind === 'all' || p.k.includes(kind)) && q.every((w) => words(p).includes(w)));
-  $('#list').innerHTML = hit.map((p) => `<li><b>${esc(p.n)}</b><div><p>${esc(p.d)}</p><small>${esc(p.t)}</small></div><div class="to">${p.demo ? `<a href="#projects" data-try="${p.demo}">Try it</a>` : ''}${links(p.l)}</div></li>`).join('');
+  $('#list').innerHTML = hit.map(project).join('');
   $('#count').textContent = hit.length === PROJECTS.length ? `${hit.length} projects` : hit.length ? `${hit.length} of ${PROJECTS.length} projects` : 'Nothing matches. Try a shorter word or another filter.';
   document.querySelectorAll('#kinds button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === kind));
 }
@@ -40,8 +42,8 @@ document.addEventListener('click', (e) => { const a = e.target.closest('[data-tr
 
 /* open source */
 function prs() {
-  const row = (p) => `<li><a href="${p.u}"><b>${esc(p.r.split('/')[1])}</b><span>${esc(p.d)}</span><small>#${p.n}</small></a></li>`, m = PRS.filter((p) => p.s === 'merged'), o = PRS.filter((p) => p.s === 'open');
-  $('#merged').innerHTML = m.map(row).join(''); $('#open').innerHTML = o.map(row).join('');
+  const m = PRS.filter((p) => p.s === 'merged'), o = PRS.filter((p) => p.s === 'open');
+  $('#merged').innerHTML = m.map(pull).join(''); $('#open').innerHTML = o.map(pull).join('');
   $('#nMerged').textContent = m.length; $('#mergedH').textContent = `${m.length} fixes merged by the maintainers`; $('#openH').textContent = `${o.length} more in review`;
 }
 prs();
@@ -61,7 +63,7 @@ prs();
 })();
 
 /* about */
-$('#skills').innerHTML = Object.entries(SKILLS).map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('');
+$('#skills').innerHTML = Object.entries(SKILLS).map(skill).join('');
 $('#copy').onclick = async (e) => { const b = e.currentTarget, m = b.dataset.mail; let ok = true; try { await navigator.clipboard.writeText(m); } catch { ok = false; } b.textContent = ok ? 'Copied' : m; setTimeout(() => { b.textContent = 'Copy my email'; }, ok ? 1800 : 9000); };
 
 for (const n of ['keys', 'fall', 'coffee']) safely(n, D[n]);
@@ -100,3 +102,10 @@ pq.onkeydown = (e) => {
   else if (e.key === 'Enter') { e.preventDefault(); $('a', o[sel]).click(); }
 };
 addEventListener('keydown', (e) => { if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !e.target.closest('input,textarea,dialog'))) { e.preventDefault(); openP(); } });
+
+/* a link to a section: the demos and fonts change the page height while it loads, so line it up once more, unless the visitor has already moved */
+if (location.hash) {
+  let moved = false; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
+  const line = () => { const id = location.hash.slice(1); if (!moved) document.getElementById(Object.hasOwn(START, id) ? 'projects' : id)?.scrollIntoView({ behavior: 'instant' }); };
+  Promise.all([document.readyState === 'complete' || new Promise((r) => addEventListener('load', r, { once: true })), document.fonts.ready]).then(() => requestAnimationFrame(line));
+}
