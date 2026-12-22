@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-rang="rani">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vividh Yadav</title>
+<meta name="description" content="Vividh Yadav builds search engines, smoke forecasts and scam checkers, and fixes bugs in pandas, sktime and USearch. Projects you can play with, open-source work and research.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#b0124f">
+<link rel="canonical" href="https://vividhdesign.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vividhdesign.github.io/">
+<meta property="og:title" content="Vividh Yadav">
+<meta property="og:description" content="Search engines, smoke forecasts, scam checkers and open-source fixes. Projects you can play with in the browser.">
+<meta property="og:image" content="https://vividhdesign.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Hindi word vividh drawn as a cloud of coloured points on deep pink">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="rang.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <a class="me" href="#home">Vividh Yadav</a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z"/></svg><span>Projects</span></a>
+    <a href="#open-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4a3 3 0 0 1 1 5.8v4.4A3 3 0 1 1 6 14.2V9.8A3 3 0 0 1 7 4zm10 0a3 3 0 0 1 1 5.800C17.900 13.500 14 14 11 14.600v-2.100c3-.5 5-.9 5-2.700A3 3 0 0 1 17 4z"/></svg><span><i class="wide">Open source</i><i class="slim">Fixes</i></span></a>
+    <a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v2h-1v5l5.500 9A1.400 1.400 0 0 1 18.300 21H5.700a1.400 1.400 0 0 1-1.200-2L10 10V5H9zm2.800 8-2.400 4h5.200l-2.400-4z"/></svg><span>Research</span></a>
+    <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 20c0-4 4-6 8-6s8 2 8 6z"/></svg><span>About</span></a>
+    <a href="#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v2h1.500a3.500 3.500 0 0 1 0 7H16a5 5 0 0 1-4 2H9a5 5 0 0 1-5-5zm13 4v3h1.500a1.500 1.500 0 0 0 0-3zM7 3h2v3H7zm4 0h2v3h-2z"/></svg><span><i class="wide">Support</i><i class="slim">Coffee</i></span></a>
+  </nav>
+  <div class="tools">
+    <button id="find" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 0 1 5.200 10.400l4.500 4.400-1.400 1.400-4.500-4.500A6.500 6.500 0 1 1 10.500 4zm0 2a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z"/></svg><span>Search</span><kbd>/</kbd></button>
+    <div class="rang" role="group" aria-label="Throw a colour on the site"></div>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <canvas id="cloud" aria-label="The Hindi word vividh made of points. Click to run a nearest-neighbour search through them." role="img"></canvas>
+  <div class="intro">
+    <div>
+      <h1>Vividh Yadav builds search engines, smoke forecasts and scam checkers</h1>
+      <p>Vividh (विविध) is Hindi for “of many kinds”, and so is my work. I’m a final-year AI and ML student at BIT Mesra, open to software and ML engineering roles.</p>
+    </div>
+    <div class="probe">
+      <p><b>Tap anywhere in my name.</b> A layered graph search hops to the nearest points, the same idea as my vector database, Strata.</p>
+      <p id="probe" class="read" aria-live="polite">&nbsp;</p>
+    </div>
+  </div>
+  <nav class="dash" aria-label="Dashboard">
+    <a class="d1" href="#projects"><b id="nProjects">23</b><span>projects, five you can play with here</span></a>
+    <a class="d2" href="#open-source"><b id="nMerged">8</b><span>fixes merged into pandas, sktime, USearch and more</span></a>
+    <a class="d3" href="#research"><b>1</b><span>paper accepted at IEEE ISED 2026. Beat its airbag</span></a>
+    <a class="d4" href="#about"><b>2001</b><span>LeetCode rating (Knight), and the rest about me</span></a>
+    <a class="d5" href="#support"><b>Coffee?</b><span>Pour me one if you like what I make</span></a>
+  </nav>
+</section>
+
+<section id="projects" class="band paper">
+  <h2>Five projects you can try right here</h2>
+  <div class="picks" role="tablist" aria-label="Featured projects">
+    <button role="tab" id="t-strata" aria-controls="p-strata" aria-selected="true">Strata</button>
+    <button role="tab" id="t-dhuaan" aria-controls="p-dhuaan" aria-selected="false" tabindex="-1">Dhuaan</button>
+    <button role="tab" id="t-pehle" aria-controls="p-pehle" aria-selected="false" tabindex="-1">Pehle Poocho</button>
+    <button role="tab" id="t-kavach" aria-controls="p-kavach" aria-selected="false" tabindex="-1">Kavach</button>
+    <button role="tab" id="t-evident" aria-controls="p-evident" aria-selected="false" tabindex="-1">Evident</button>
+  </div>
+
+  <article class="show" role="tabpanel" id="p-strata" aria-labelledby="t-strata">
+    <div class="say">
+      <h3>A vector database, written from scratch in C++17</h3>
+      <p>Strata finds the closest matches among a million vectors in a fraction of a millisecond. It has its own HNSW index, SIMD kernels, crash-safe storage, a REST server and Python bindings.</p>
+      <dl>
+        <div><dt>6,597</dt><dd>searches a second on one core at 99% recall</dd></div>
+        <div><dt>20.5 s</dt><dd>to index 1 million vectors on 15 threads</dd></div>
+        <div><dt>1.9×</dt><dd>as fast as hnswlib at that recall</dd></div>
+      </dl>
+      <p class="go"><a class="btn" href="https://github.com/VividhDesign/strata">Code</a><a class="btn line" href="https://evident-rag.streamlit.app">Live playground</a></p>
+    </div>
+    <div class="play" id="race">
+      <label for="ef">Drag to search harder. More effort finds more of the true matches, but takes longer.</label>
+      <input id="ef" type="range" min="0" max="11" value="5" step="1">
+      <p class="big"><b id="efRecall"></b> <span>of true matches found by Strata, at effort <span id="efVal"></span></span></p>
+      <div id="efBars" class="bars"></div>
+      <p class="note">Measured on 1 million SIFT vectors, one core of an Apple M5 Pro. hnswlib only has SIMD for x86 chips, so it is slower on this one.</p>
+    </div>
+  </article>
+
+  <article class="show" role="tabpanel" id="p-dhuaan" aria-labelledby="t-dhuaan" hidden>
+    <div class="say">
+      <h3>A weather forecast for farm-fire smoke</h3>
+      <p>Dhuaan tells people in north India when smoke will reach their area, how heavy it will be and which fires it came from, up to 36 hours ahead. It sends alerts in Hindi or English.</p>
+      <dl>
+        <div><dt>Runner-up</dt><dd>WeMakeDevs × AWS Environmental Hacks, leading a team of four</dd></div>
+        <div><dt>36 h</dt><dd>ahead, from NASA fire detections and forecast winds</dd></div>
+      </dl>
+      <p class="go"><a class="btn" href="https://main.d300fn6sn0z3go.amplifyapp.com">Open the live map</a><a class="btn line" href="https://github.com/VividhDesign/dhuaan">Code</a><a class="btn line" href="https://main.d300fn6sn0z3go.amplifyapp.com/?replay=2025-10-31">Replay a bad night</a></p>
+    </div>
+    <div class="play">
+      <canvas id="smoke" role="img" aria-label="Map of Punjab, Haryana and Delhi with smoke drifting from three fires"></canvas>
+      <p class="big small"><b id="smokeSay" aria-live="polite"></b></p>
+      <div class="two">
+        <label>Wind direction<input id="windDir" type="range" min="0" max="359" value="142"></label>
+        <label>Wind speed <span id="windV"></span><input id="windSpd" type="range" min="4" max="30" value="15"></label>
+      </div>
+      <p class="note">A toy version with one steady wind. You can also drag on the map. The real one uses live fires and hourly winds.</p>
+    </div>
+  </article>
+
+  <article class="show" role="tabpanel" id="p-pehle" aria-labelledby="t-pehle" hidden>
+    <div class="say">
+      <h3>Paste a scary message before you pay</h3>
+      <p>Pehle Poocho (“ask first”) checks a message for the scams Indian families get most, and underlines the exact words that gave it away. It works in Hindi, English and Hinglish, and it never says a message is safe.</p>
+      <dl>
+        <div><dt>24</dt><dd>scam scripts, each written from an official advisory</dd></div>
+        <div><dt>0</dt><dd>bytes sent anywhere. The check runs in your browser</dd></div>
+      </dl>
+      <p class="go"><a class="btn" href="https://vividhdesign.github.io/pehle-poocho/">Open the full app</a><a class="btn line" href="https://github.com/VividhDesign/pehle-poocho">Code</a><a class="btn line" href="https://vividhdesign.github.io/pehle-poocho-agent/">Agent version</a></p>
+    </div>
+    <div class="play">
+      <div class="chips" id="samples"></div>
+      <label for="msg">This is the app’s real engine. Edit the message or paste your own.</label>
+      <textarea id="msg" rows="4" spellcheck="false"></textarea>
+      <p class="big small"><b id="msgV" aria-live="polite"></b></p>
+      <p id="msgT" class="marked"></p>
+      <p id="msgW" class="note"></p>
+    </div>
+  </article>
+
+  <article class="show" role="tabpanel" id="p-kavach" aria-labelledby="t-kavach" hidden>
+    <div class="say">
+      <h3>A camera that notices danger on the floor</h3>
+      <p>Kavach watches an ordinary CCTV feed. It raises an alert when a worker’s feet enter a danger zone, or when someone falls and stays down. Checks for helmets and vests are in training.</p>
+      <dl>
+        <div><dt>Feet</dt><dd>trigger the zone, so leaning over a line is not an alarm</dd></div>
+        <div><dt>4 s</dt><dd>without moving on the floor becomes a man-down alert</dd></div>
+      </dl>
+      <p class="go"><a class="btn" href="https://github.com/VividhDesign/kavach">Code and demo clips</a></p>
+    </div>
+    <div class="play">
+      <svg id="floor" viewBox="0 0 640 380" role="application" aria-label="Warehouse floor. Drag the worker, or focus it and use the arrow keys."></svg>
+      <div class="row"><button class="btn line" id="lie" type="button">Lie down</button><p id="kLog" class="log" aria-live="polite"></p></div>
+      <p class="note">Drag the worker into the forklift lane. A drawing, but the rules are the ones in the code.</p>
+    </div>
+  </article>
+
+  <article class="show" role="tabpanel" id="p-evident" aria-labelledby="t-evident" hidden>
+    <div class="say">
+      <h3>Question answering where every part is measured</h3>
+      <p>Evident answers from documents, cites its sources and can say “I don’t know”. I wrote the keyword search from scratch, paired it with Strata, and kept only what the numbers supported.</p>
+      <dl>
+        <div><dt>925 of 936</dt><dd>claims in its answers were backed by their source</dd></div>
+        <div><dt>6.9 ms</dt><dd>to search 57,638 documents</dd></div>
+      </dl>
+      <p class="go"><a class="btn" href="https://evident-rag.streamlit.app">Ask it something</a><a class="btn line" href="https://github.com/VividhDesign/evident">Code</a></p>
+    </div>
+    <div class="play">
+      <p>Would you add a big re-ranking model? Compare quality first, then switch to the wait.</p>
+      <div class="chips" id="evSet"></div>
+      <div id="evBars" class="bars"></div>
+      <p class="note" id="evNote"></p>
+    </div>
+  </article>
+
+  <h2 class="mt">Everything I’ve built</h2>
+  <div class="sift">
+    <div class="chips" id="kinds" role="group" aria-label="Filter projects"></div>
+    <label class="field"><span>Filter by word</span><input id="q" type="search" placeholder="hindi, C++, payments…" autocomplete="off"></label>
+  </div>
+  <p id="count" class="note" aria-live="polite"></p>
+  <ul id="list" class="list"></ul>
+</section>
+
+<section id="open-source" class="band alt">
+  <h2>The bug that handed back the wrong answer 1,975 times out of 2,000</h2>
+  <div class="bug">
+    <div>
+      <p>USearch is a vector search engine with over 4,000 GitHub stars. Its <code>compact()</code> call moved every vector to a new slot but kept the old address book, so looking up a key returned someone else’s vector. Search still looked fine, which hid it.</p>
+      <p>I rebuilt the address book at the end of the call and added a test. Its creator merged the fix the same day.</p>
+      <div class="row">
+        <button class="btn acc" id="compact" type="button">Run compact()</button>
+        <button class="btn ghost" id="patch" type="button" disabled>Apply my fix</button>
+        <a href="https://github.com/unum-cloud/USearch/pull/793">Read pull request 793</a>
+      </div>
+      <p id="bugSay" class="big small" aria-live="polite"><b>2,000 keys, all correct</b></p>
+    </div>
+    <canvas id="keys" role="img" aria-label="Grid of 2,000 keys, coloured by whether each lookup is right"></canvas>
+  </div>
+  <h3 class="mt" id="mergedH">Merged by the maintainers</h3>
+  <ul id="merged" class="prs"></ul>
+  <details>
+    <summary><span id="openH">In review</span></summary>
+    <ul id="open" class="prs"></ul>
+  </details>
+  <p class="note" id="prNote">Status as of 22 December 2026.</p>
+</section>
+
+<section id="research" class="band acc">
+  <div class="fall">
+    <div>
+      <h2>Can you call a fall before it lands?</h2>
+      <p>A wearable airbag needs about 333 milliseconds to inflate, so a fall has to be spotted while the person is still in the air. My research at BIT Mesra trained neural networks to do that from motion sensors.</p>
+      <p>Press the button the moment the figure starts to fall.</p>
+      <div class="row"><button class="btn ink" id="fallBtn" type="button">Start</button><p id="fallSay" class="log" aria-live="polite"></p></div>
+      <div id="fallBars" class="bars"></div>
+      <p class="note">The figure takes 900 ms to land. 763 ms is the average warning of the TCN-ACB model on the KFall dataset, from the <a href="https://github.com/VividhDesign/Fall-Detection-Research2">public code and results</a>.</p>
+    </div>
+    <svg id="figure" viewBox="0 0 420 360" role="img" aria-label="A standing figure"></svg>
+  </div>
+  <p class="paper-ref"><b>A transformer-based architecture for pre-impact fall detection with highly imbalanced data.</b> Co-author. Accepted at the 14th IEEE ISED, 2026.</p>
+</section>
+
+<section id="about" class="band paper">
+  <div class="about">
+    <div>
+      <h2>I like finding out why a number is wrong</h2>
+      <p class="lead">I’m Vividh, in the last year of a B.Tech in AI and ML at BIT Mesra, graduating in May 2027. I fix bugs in open-source ML and database libraries, and I build retrieval and vector-search systems from scratch.</p>
+      <p class="lead">Several of my projects are about things close to home: farm-fire smoke over north India, scam messages, and a Hindi language model.</p>
+      <p>I’m looking for software engineering, ML engineering and AI-evaluation work, full-time or contract.</p>
+      <div class="row contact">
+        <button class="btn" id="copy" type="button" data-mail="vividh2004@gmail.com">Copy my email</button>
+        <a class="btn line" href="mailto:vividh2004@gmail.com">Write to me</a>
+      </div>
+      <p class="links"><a href="https://github.com/VividhDesign">GitHub</a><a href="https://linkedin.com/in/vividh-yadav-866a44380/">LinkedIn</a><a href="https://leetcode.com/u/DoNotFear/">LeetCode</a><a href="https://huggingface.co/vividh111">Hugging Face</a><a href="https://vividhgames.itch.io">itch.io</a></p>
+    </div>
+    <ol class="time">
+      <li><b>Aug 2023</b><span>Joined BIT Mesra for a B.Tech in AI and ML.</span></li>
+      <li><b>Jan 2026</b><span>Started research on fall detection, through July.</span></li>
+      <li><b>Apr 2026</b><span>Built ForecastIQ for NatWest’s Code for Purpose hackathon. Top 1% nationally.</span></li>
+      <li><b>Oct 2026</b><span>Led Dhuaan to runner-up at WeMakeDevs × AWS. First fixes merged into USearch, sktime and skpro.</span></li>
+      <li><b>Nov 2026</b><span>First contribution merged into pandas. Released Indus 1.1B, a Hindi model, in a form that runs on laptops.</span></li>
+      <li><b>May 2027</b><span>Graduating.</span></li>
+    </ol>
+  </div>
+  <h3 class="mt">What I work with</h3>
+  <div id="skills" class="skills"></div>
+</section>
+
+<section id="support" class="band brew">
+  <div class="cup">
+    <svg id="mug" viewBox="0 0 420 380" role="img" aria-label="A glass of coffee that fills as you pour"></svg>
+    <div>
+      <h2>Buy me a coffee</h2>
+      <p class="lead">What I make is free to use. If something here helped you, or you just enjoyed poking at it, a coffee keeps me building. It supports me, not any one project.</p>
+      <div class="row">
+        <button class="btn acc" id="pour" type="button">Hold to pour</button>
+        <span class="btn ghost" id="bmc">Coffee page coming soon</span>
+      </div>
+      <p id="pourSay" class="log" aria-live="polite">My coffee page isn’t open yet. Pouring here is free, so practise.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <p>Made by Vividh Yadav. No cookies and no tracking.</p>
+  <p><a href="https://github.com/VividhDesign/VividhDesign.github.io">Source of this site</a> <a href="#home">Back to top</a></p>
+</footer>
+
+<dialog id="palette" aria-label="Search this site">
+  <div class="pbox"><input id="pq" type="search" placeholder="Search projects, fixes and links" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pres" aria-label="Search projects, fixes and links"><button type="button" id="pclose" class="btn line">Close</button></div>
+  <ul id="pres" role="listbox" aria-label="Results"></ul>
+</dialog>
+<noscript><p class="noscript">The demos and the full project list need JavaScript. Everything is also on <a href="https://github.com/VividhDesign">my GitHub</a>.</p></noscript>
+</body>
+</html>
